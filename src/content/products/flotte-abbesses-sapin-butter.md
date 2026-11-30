@@ -5,7 +5,7 @@ image: "/images/flotte-abbesses-sapin-butter.webp"
 price: 139
 currency: "EUR"
 category: "Vêtements"
-archived: false
+status: wanted
 imageSource: "https://www.flotte.fr/cdn/shop/files/abbesses-veste-impermeable-sapin-butter-homme-3.webp?v=1771244025&width=1920"
 priceCheckedAt: "2026-11-28"
 ---

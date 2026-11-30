@@ -26,7 +26,7 @@ Un fichier Markdown par produit, versionné dans Git. Les ajouts et les achats s
 
 - Cartes entièrement cliquables vers les liens marchands dans un nouvel onglet, avec titre visible, photo, prix initial hors promotion et catégorie.
 - Conserver le prix normal affiché lorsqu'aucune promotion n'est présentée ; ne pas le confondre avec un prix de pack ou un tarif conseillé fabricant.
-- `archived` est un booléen : les achats sont masqués par défaut. Un filtre permet de les inclure ; ils restent cliquables, grisés, marqués « Acheté », avec le prix barré.
+- `status` distingue `wanted` (envie active), `purchased` (achat confirmé) et `archived` (envie mise de côté). Les achats sont masqués par défaut ; un filtre permet de les inclure, cliquables, grisés, marqués « Acheté », avec le prix barré. Les archives sont conservées dans le dépôt mais exclues de la galerie générée, des catégories et du filtre des achats.
 - Filtre par grande catégorie, combinable avec l'affichage des achats et les tris prix croissant/décroissant et A–Z/Z–A.
 - Prix manquants en fin de tri ; pas de comparaison numérique trompeuse entre devises différentes.
 - Sélecteur de thème Système/Clair/Sombre, avec préférence locale persistante ; aspect par défaut du preset b0.

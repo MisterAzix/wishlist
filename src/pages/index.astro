@@ -7,12 +7,15 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import { compareProducts } from "@/lib/wishlist";
 
 const products = (await getCollection("products"))
+  .filter(({ data }) => data.status !== "archived")
   .map(({ id, data }) => ({ id, ...data }))
   .sort(compareProducts("title-asc"));
 const categories = [...new Set(products.map(({ category }) => category))].sort(
   (a, b) => a.localeCompare(b, "fr"),
 );
-const visibleCount = products.filter((product) => !product.archived).length;
+const visibleCount = products.filter(
+  (product) => product.status === "wanted",
+).length;
 ---
 
 <BaseLayout>
@@ -31,11 +34,11 @@ const visibleCount = products.filter((product) => !product.archived).length;
         >
           {products.map((product) => (
             <li
-              hidden={product.archived}
+              hidden={product.status === "purchased"}
               data-product={product.id}
               data-title={product.title}
               data-category={product.category}
-              data-archived={String(product.archived)}
+              data-status={product.status}
               data-price={product.price ?? ""}
               data-currency={product.currency}
             >

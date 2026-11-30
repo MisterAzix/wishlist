@@ -5,7 +5,7 @@ image: "/images/uniqlo-jean-baggy-62.jpg"
 price: 49.9
 currency: "EUR"
 category: "Vêtements"
-archived: false
+status: wanted
 imageSource: "https://image.uniqlo.com/UQ/ST3/eu/imagesgoods/482868/item/eugoods_62_482868_3x4.jpg?width=400"
 priceCheckedAt: "2026-11-23"
 ---

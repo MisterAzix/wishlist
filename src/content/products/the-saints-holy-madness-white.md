@@ -5,7 +5,7 @@ image: "/images/the-saints-holy-madness-white.jpg"
 price: 39.95
 currency: "EUR"
 category: "Vêtements"
-archived: true
+status: purchased
 imageSource: "https://cdn.webshopapp.com/shops/244749/files/488230593/holy-madness-2026-t-shirt-white.jpg"
 priceCheckedAt: "2026-11-28"
 ---

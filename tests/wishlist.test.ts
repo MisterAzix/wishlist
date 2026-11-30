@@ -17,7 +17,7 @@ function product(
     category: "Vêtements",
     price: 10,
     currency: "EUR",
-    archived: false,
+    status: "wanted",
     ...overrides,
   };
 }
@@ -25,7 +25,7 @@ function product(
 test("the default view hides purchases and sorts names in French", () => {
   const input = [
     product("z", "Zèbre"),
-    product("bought", "Acheté", { archived: true }),
+    product("bought", "Acheté", { status: "purchased" }),
     product("e", "Écharpe"),
     product("a", "Anorak"),
   ];
@@ -39,7 +39,7 @@ test("the default view hides purchases and sorts names in French", () => {
 test("category and purchase inclusion combine without leaking other categories", () => {
   const input = [
     product("coat", "Manteau"),
-    product("bought-coat", "Manteau acheté", { archived: true }),
+    product("bought-coat", "Manteau acheté", { status: "purchased" }),
     product("mill", "Moulin", { category: "Maison" }),
   ];
   assert.deepEqual(
@@ -49,11 +49,36 @@ test("category and purchase inclusion combine without leaking other categories",
   assert.deepEqual(
     selectProducts(input, {
       category: "Vêtements",
-      includeArchived: true,
+      includePurchased: true,
     }).map(({ id }) => id),
     ["coat", "bought-coat"],
   );
   assert.deepEqual(selectProducts(input, { category: "Musique" }), []);
+});
+
+test("archives stay excluded with purchase inclusion, categories and every sort order", () => {
+  const input = [
+    product("wanted", "Envie"),
+    product("bought", "Acheté", { status: "purchased" }),
+    product("archived", "Archive", { status: "archived", price: 1 }),
+  ];
+  for (const sort of [
+    "title-asc",
+    "title-desc",
+    "price-asc",
+    "price-desc",
+  ] as const) {
+    const visible = selectProducts(input, {
+      category: "Vêtements",
+      includePurchased: true,
+      sort,
+    });
+    assert.equal(visible.length, 2);
+    assert.ok(visible.every(({ status }) => status !== "archived"));
+  }
+  assert.deepEqual(selectProducts([input[2]], { includePurchased: true }), []);
+  assert.equal(input[2].status, "archived");
+  assert.equal(selectProducts([{ ...input[2], status: "wanted" }]).length, 1);
 });
 
 test("numeric sorting handles zero, decimals and missing prices in both directions", () => {

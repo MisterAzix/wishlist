@@ -5,7 +5,7 @@ image: "/images/tommy-hilfiger-pull-signature-marine.jpg"
 price: 99.9
 currency: "EUR"
 category: "Vêtements"
-archived: false
+status: wanted
 imageSource: "https://static.galerieslafayette.com/cdn-cgi/image/width=328,height=358,quality=85,format=auto,fit=pad,background=white/media/images/hp_mod_150/hp_mod_150430072/hp_modvar_150437103/202605110935/tjm_slm_ess_light_zip_swtr_bleu_marine_5medium-1.jpg"
 priceCheckedAt: "2026-11-30"
 ---

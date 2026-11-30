@@ -5,7 +5,7 @@ image: "/images/cafe-coton-riddle-sable.jpg"
 price: 110
 currency: "EUR"
 category: "Vêtements"
-archived: false
+status: wanted
 imageSource: "https://www.cafecoton.com/cafecoton_images/produits/33ls-slim-riddle-12-e26-2.jpg"
 priceCheckedAt: "2026-11-30"
 ---

@@ -13,9 +13,9 @@ For link-based additions, use the `wishlist-add-product` skill (versioned source
 - Check existing URLs and references, including archived entries, before adding a product. Preserve useful size/color URL parameters.
 - Never invent product prices or images. `price` stores the verified regular/original product price, not a discounted offer. If there is no promotion, use the normal displayed price. Do not substitute a bundle price or manufacturer recommended price. Use `null` when the original price cannot be established; keep the original image URL in `imageSource` and the observation date in `priceCheckedAt`.
 - Use local images under `public/images/`; do not fetch merchant pages during the build.
-- Only set `archived: true` when the owner confirms purchase. Archive state is shared through the content, not browser storage.
-- Show product names on cards and keep accessible link names. Hide archived cards by default and let visitors include them through the filter; keep them clickable and explicitly marked as purchased.
-- Offer system/light/dark theme selection and persist the visitor's explicit preference locally. Category, archive and sort controls must work together. Never numerically compare different currencies without a visible grouping or a verified conversion.
+- Use `status: wanted` for an active wish, `status: purchased` only for a confirmed purchase, and `status: archived` for a wish the owner wants to set aside. Status is shared through the content, not browser storage.
+- Show product names on cards and keep accessible link names. Hide purchases by default and let visitors include them through the purchase filter; keep them clickable and explicitly marked as purchased. Exclude archived products from the generated gallery and categories, while retaining their files, images and duplicate checks.
+- Offer system/light/dark theme selection and persist the visitor's explicit preference locally. Category, purchase and sort controls must work together. Never numerically compare different currencies without a visible grouping or a verified conversion.
 - Commit content additions separately from code changes.
 
 When starting the dev server, use background mode:

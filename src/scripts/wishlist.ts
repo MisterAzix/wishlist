@@ -8,8 +8,8 @@ const list = document.querySelector<HTMLElement>("#product-list");
 const controls = document.querySelector<HTMLElement>("#wishlist-controls");
 const category = document.querySelector<HTMLSelectElement>("#category");
 const sort = document.querySelector<HTMLSelectElement>("#sort");
-const includeArchived =
-  document.querySelector<HTMLInputElement>("#include-archived");
+const includePurchased =
+  document.querySelector<HTMLInputElement>("#include-purchased");
 const result = document.querySelector<HTMLElement>("#filter-result");
 const empty = document.querySelector<HTMLElement>("#filter-empty");
 const currencyNotice = document.querySelector<HTMLElement>("#currency-notice");
@@ -18,11 +18,13 @@ const products: ProductElement[] = Array.from(
   document.querySelectorAll<HTMLElement>("[data-product]"),
   (element) => {
     const price = Number(element.dataset.price);
+    const status = element.dataset.status;
     return {
       id: element.dataset.product ?? "",
       title: element.dataset.title ?? "",
       category: element.dataset.category ?? "",
-      archived: element.dataset.archived === "true",
+      status:
+        status === "wanted" || status === "purchased" ? status : "archived",
       currency: element.dataset.currency ?? "EUR",
       price:
         element.dataset.price !== "" && Number.isFinite(price) ? price : null,
@@ -31,12 +33,12 @@ const products: ProductElement[] = Array.from(
   },
 );
 
-if (list && controls && category && sort && includeArchived) {
+if (list && controls && category && sort && includePurchased) {
   const renderProducts = () => {
     const order = isSortOrder(sort.value) ? sort.value : "title-asc";
     const visible = selectProducts(products, {
       category: category.value,
-      includeArchived: includeArchived.checked,
+      includePurchased: includePurchased.checked,
       sort: order,
     });
     const priceSort = order === "price-asc" || order === "price-desc";
@@ -84,7 +86,7 @@ if (list && controls && category && sort && includeArchived) {
 
   category.addEventListener("change", renderProducts);
   sort.addEventListener("change", renderProducts);
-  includeArchived.addEventListener("change", renderProducts);
+  includePurchased.addEventListener("change", renderProducts);
   renderProducts();
   controls.hidden = false;
 }

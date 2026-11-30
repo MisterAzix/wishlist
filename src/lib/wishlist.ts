@@ -1,3 +1,5 @@
+import type { ProductStatus } from "./product-schema.ts";
+
 export const sortOrders = [
   "title-asc",
   "title-desc",
@@ -13,12 +15,12 @@ export interface WishlistItem {
   category: string;
   price: number | null;
   currency: string;
-  archived: boolean;
+  status: ProductStatus;
 }
 
 export interface WishlistView {
   category: string;
-  includeArchived: boolean;
+  includePurchased: boolean;
   sort: SortOrder;
 }
 
@@ -62,7 +64,8 @@ export function selectProducts<T extends WishlistItem>(
   return products
     .filter(
       (product) =>
-        (view.includeArchived || !product.archived) &&
+        (product.status === "wanted" ||
+          (view.includePurchased && product.status === "purchased")) &&
         (!view.category || product.category === view.category),
     )
     .sort(compareProducts(view.sort ?? "title-asc"));

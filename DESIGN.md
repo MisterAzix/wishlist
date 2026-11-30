@@ -116,7 +116,7 @@ Les valeurs normatives ci-dessus reprennent les variables de `src/styles/global.
 
 - **Fond et encre** : page et texte principal ; les cartes utilisent leur propre surface et le même premier plan.
 - **Gris secondaire** : fond et texte des badges, sans accent de catégorie.
-- **Gris atténué** : sous-titre, informations manquantes et prix acheté ; sa surface sert aussi au survol et à l'archive, avec une opacité de 40 %.
+- **Gris atténué** : informations manquantes et prix acheté ; sa surface sert aussi au survol et à l'achat, avec une opacité de 40 %.
 - **Contour de saisie et anneau** : bord du filtre et repères de focus.
 - **Blanc photo** : reste blanc dans les deux thèmes ; le repli « Photo indisponible » utilise la surface atténuée.
 
@@ -162,7 +162,7 @@ La variante secondaire sert à la catégorie et à « Acheté ». Le badge d'ach
 
 Toute la carte est un lien vers le marchand. Le focus du lien dessine un contour de 2 px décalé de 4 px. La surface conserve le composant Card b0 ; seuls son espacement et son contenu sont adaptés à la galerie. Le titre visible précède le prix, puis la catégorie.
 
-Les achats sont masqués par défaut et peuvent être inclus via le filtre. Une carte achetée affichée reste cliquable : image en niveaux de gris à 60 % d'opacité, prix barré et atténué, badge « Acheté » explicite. Une image absente ou en erreur laisse place à une icône ImageOff SVG et au texte « Photo indisponible ». Un prix absent affiche « Prix non renseigné ».
+Les achats (`status: purchased`) sont masqués par défaut et peuvent être inclus via le filtre. Une carte achetée affichée reste cliquable : image en niveaux de gris à 60 % d'opacité, prix barré et atténué, badge « Acheté » explicite. Les envies archivées (`status: archived`) sont absentes de la galerie générée et de ses catégories ; le filtre des achats ne les affiche jamais. Une image absente ou en erreur laisse place à une icône ImageOff SVG et au texte « Photo indisponible ». Un prix absent affiche « Prix non renseigné ».
 
 ## Do's and Don'ts
 

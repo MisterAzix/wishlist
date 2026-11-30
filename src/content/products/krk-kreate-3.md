@@ -5,7 +5,7 @@ image: "/images/krk-kreate-3.jpg"
 price: 159
 currency: "EUR"
 category: "Musique"
-archived: false
+status: wanted
 imageSource: "https://m.media-amazon.com/images/I/81EBt7002aL._AC_SL1500_.jpg"
 priceCheckedAt: "2026-11-23"
 ---

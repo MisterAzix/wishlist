@@ -5,7 +5,7 @@ image: "/images/lg-oled55c54la.jpg"
 price: 999
 currency: "EUR"
 category: "High-tech"
-archived: true
+status: purchased
 imageSource: "https://media.conforama.fr/assets/bltd50d0089a2c99486/bltc8b926c239887aaa/G_118839_Y.jpg"
 priceCheckedAt: "2026-11-23"
 ---

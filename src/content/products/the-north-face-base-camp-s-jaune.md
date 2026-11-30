@@ -5,7 +5,7 @@ image: "/images/the-north-face-base-camp-s-jaune.jpg"
 price: 145
 currency: "EUR"
 category: "Accessoires"
-archived: false
+status: wanted
 imageSource: "https://cdn.laredoute.com/cdn-cgi/image/width=1200,height=1200,fit=pad,dpr=1/products/9/7/c/97c1428b587bb5ed64930e82a44a1625.jpg"
 priceCheckedAt: "2026-11-23"
 ---

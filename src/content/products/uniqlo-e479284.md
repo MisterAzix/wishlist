@@ -5,7 +5,7 @@ image: "/images/uniqlo-e479284.webp"
 price: 39.9
 currency: "EUR"
 category: "Vêtements"
-archived: false
+status: wanted
 imageSource: "https://image.uniqlo.com/UQ/ST3/us/imagesgoods/479284/item/usgoods_31_479284_3x4.jpg?width=600"
 priceCheckedAt: "2026-11-23"
 ---

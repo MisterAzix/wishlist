@@ -5,7 +5,7 @@ image: "/images/uniqlo-smart-stretch-long-493775.jpg"
 price: 39.9
 currency: "EUR"
 category: "Vêtements"
-archived: false
+status: wanted
 imageSource: "https://image.uniqlo.com/UQ/ST3/eu/imagesgoods/493775/item/eugoods_06_493775_3x4.jpg?width=400"
 priceCheckedAt: "2026-11-28"
 ---

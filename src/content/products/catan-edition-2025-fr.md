@@ -5,7 +5,7 @@ image: "/images/catan-edition-2025-fr.jpg"
 price: 45.9
 currency: "EUR"
 category: "Loisirs"
-archived: false
+status: wanted
 imageSource: "https://m.media-amazon.com/images/I/81WtyJO3pFL._AC_SX679_.jpg"
 priceCheckedAt: "2026-11-23"
 ---

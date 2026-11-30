@@ -5,7 +5,7 @@ image: "/images/stooly-leon-blanc-mini.jpg"
 price: 68
 currency: "EUR"
 category: "Maison"
-archived: false
+status: wanted
 imageSource: "https://stooly.fr/cdn/shop/files/tabouret-stooly-28cm-blanc.jpg?v=1779356248&width=1920"
 priceCheckedAt: "2026-11-30"
 ---

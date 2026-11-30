@@ -34,11 +34,11 @@ export function WishlistControls({ categories }: { categories: string[] }) {
           </NativeSelect>
         </div>
         <label
-          htmlFor="include-archived"
+          htmlFor="include-purchased"
           className="flex min-h-8 cursor-pointer items-center gap-2 text-sm"
         >
           <input
-            id="include-archived"
+            id="include-purchased"
             type="checkbox"
             aria-controls="product-list"
             className="size-4 shrink-0 accent-primary outline-offset-4 focus-visible:outline-2 focus-visible:outline-ring"

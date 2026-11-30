@@ -14,7 +14,7 @@ const product = {
   price: null,
   currency: "EUR",
   category: "Vêtements",
-  archived: false,
+  status: "wanted",
 };
 
 function fixture(t: TestContext) {
@@ -56,7 +56,7 @@ test("invalid fields and accidental extra attributes fail validation", (t) => {
     price: "39,90",
     currency: "euros",
     category: "Unknown",
-    archived: "false",
+    status: "invalid",
     priceCheckedAt: "2026-02-30",
     accidentalField: true,
   });
@@ -67,7 +67,7 @@ test("invalid fields and accidental extra attributes fail validation", (t) => {
     "price",
     "currency",
     "category",
-    "archived",
+    "status",
     "priceCheckedAt",
     "accidentalField",
   ]) {
@@ -80,7 +80,7 @@ test("invalid fields and accidental extra attributes fail validation", (t) => {
 
 test("duplicates include archived products without merging different URL parameters", (t) => {
   const { root, write } = fixture(t);
-  write("archived.md", { archived: true });
+  write("archived.md", { status: "archived" });
   write("duplicate.md", {
     url: "https://example.com/product?size=003&color=31#details",
   });
@@ -90,6 +90,17 @@ test("duplicates include archived products without merging different URL paramet
   const { errors } = validateProducts(root);
   assert.equal(errors.length, 1);
   assert.match(errors[0], /duplicate.md.*archived.md/);
+});
+
+test("purchased links remain duplicate candidates and the former boolean is rejected", (t) => {
+  const { root, write } = fixture(t);
+  write("purchased.md", { status: "purchased" });
+  write("same.md");
+  write("legacy.md", { url: "https://example.com/legacy", archived: true });
+  const { errors } = validateProducts(root);
+  assert.equal(errors.length, 2);
+  assert.ok(errors.some((error) => /same.md.*purchased.md/.test(error)));
+  assert.ok(errors.some((error) => /legacy.md.*archived/.test(error)));
 });
 
 test("missing images and paths outside the image directory fail validation", (t) => {

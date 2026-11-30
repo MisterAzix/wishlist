@@ -21,6 +21,8 @@ export const productSchema = z.object({
     "Loisirs",
     "Autres",
   ]),
-  archived: z.boolean().default(false),
+  status: z.enum(["wanted", "purchased", "archived"]).default("wanted"),
   priceCheckedAt: z.iso.date().optional(),
 });
+
+export type ProductStatus = z.infer<typeof productSchema>["status"];

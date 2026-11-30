@@ -5,7 +5,7 @@ image: "/images/intents-fallen-angel.webp"
 price: 34.95
 currency: "EUR"
 category: "Vêtements"
-archived: false
+status: wanted
 priceCheckedAt: "2026-11-23"
 imageSource: "https://shop.intentsfestival.nl/wp-content/uploads/2026/06/ANGELFRONT.jpg"
 ---

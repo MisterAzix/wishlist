@@ -5,7 +5,7 @@ image: "/images/mido-multifort.webp"
 price: 1300
 currency: "EUR"
 category: "Accessoires"
-archived: false
+status: wanted
 priceCheckedAt: "2026-11-23"
 imageSource: "https://images.ocarat.com/443250-thickbox_default/montre-multifort-tv-big-date-m0495263729100-mido.jpg"
 ---

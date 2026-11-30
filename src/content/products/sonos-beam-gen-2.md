@@ -5,7 +5,7 @@ image: "/images/sonos-beam-gen-2.png"
 price: 499
 currency: "EUR"
 category: "High-tech"
-archived: true
+status: purchased
 imageSource: "https://media.sonos.com/images/znqtjj88/production/e12ba440b45fc67e970049734783d6fb0b6b20d1-2480x2480.png?auto=format&fit=clip&q=100&w=1200"
 priceCheckedAt: "2026-11-23"
 ---

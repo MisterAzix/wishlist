@@ -5,7 +5,7 @@ image: "/images/sound-rush-purple-wave-white.jpg"
 price: 39.95
 currency: "EUR"
 category: "Vêtements"
-archived: false
+status: wanted
 imageSource: "https://shop.soundrush.nl/cdn/shop/files/002-Front.png?v=1769710847&width=1920"
 priceCheckedAt: "2026-11-30"
 ---

@@ -5,7 +5,7 @@ image: "/images/le-creuset-moulins.webp"
 price: 66
 currency: "EUR"
 category: "Maison"
-archived: false
+status: wanted
 priceCheckedAt: "2026-11-23"
 imageSource: "https://www.lecreuset.fr/dw/image/v2/BDSR_PRD/on/demandware.static/-/Sites-master-catalog-LC/default/dwa0cd81d5/images/beaverHires/FULL_HD_PNG/20201216_GS_96002500090000_100.png?sw=765&sh=575&sm=fit&strip=false"
 ---

@@ -43,12 +43,12 @@ $wishlist-add-product https://boutique.example/produit
 ```
 
 L'agent lit la page, vérifie les champs utiles et recherche le lien dans les fiches
-existantes, achats compris. Il crée ensuite la fiche à partir de
+existantes, achats et archives compris. Il crée ensuite la fiche à partir de
 `docs/product-template.md`, conserve le lien fourni et demande une précision si
 nécessaire. Le skill guide les contrôles et le commit ciblé de la fiche et de ses
 images. `npm run validate:products` vérifie les fichiers Markdown avec le schéma du
 site, refuse les champs inconnus et détecte les images manquantes et les liens
-dupliqués, achats compris. La commande n'écrit aucun fichier et ne consulte pas
+dupliqués, achats et archives compris. La commande n'écrit aucun fichier et ne consulte pas
 les boutiques ; l'agent reste responsable de vérifier les informations à la source.
 Aucun JSON intermédiaire n'est nécessaire.
 
@@ -75,7 +75,7 @@ image: null
 price: null
 currency: "EUR"
 category: "Vêtements"
-archived: false
+status: wanted
 ---
 ```
 
@@ -87,24 +87,40 @@ Catégories acceptées : Vêtements, Musique, Maison, Accessoires, High-tech, Lo
 Autres. Le filtre ne propose que les catégories effectivement présentes.
 
 Avant d’ajouter un produit, rechercher son URL et sa référence dans les fiches
-existantes, y compris celles avec `archived: true`. Conserver les paramètres de
+existantes, y compris celles avec `status: purchased` ou `status: archived`. Conserver les paramètres de
 variante utiles dans le lien marchand. Ne pas fusionner deux variantes distinctes.
 
 Les prix sont des relevés ponctuels, pas des prix actualisés automatiquement.
 Aucune des envies initiales n’a été déclarée achetée.
 
-## Marquer comme acheté
+## Gérer les envies, les achats et les archives
 
-Modifier uniquement le champ dans la fiche concernée :
+Le champ `status` distingue trois états :
+
+| Valeur      | Signification      | Affichage                                      |
+| ----------- | ------------------ | ---------------------------------------------- |
+| `wanted`    | Envie active       | Visible par défaut                             |
+| `purchased` | Achat confirmé     | Visible avec « Afficher les produits achetés » |
+| `archived`  | Envie mise de côté | Absente de la galerie et de ses filtres        |
+
+Pour marquer un achat confirmé :
 
 ```yaml
-archived: true
+status: purchased
 ```
 
 La carte est masquée par défaut. Cocher « Afficher les produits achetés » permet de la voir :
 elle reste cliquable, sa photo devient grisée, son prix est barré et une mention
-« Acheté » apparaît. Pour la réactiver, remettre `archived: false`.
+« Acheté » apparaît. Pour la réactiver, remettre `status: wanted`.
 Le changement est partagé avec tout le monde après publication.
+
+Pour mettre une envie de côté sans la déclarer achetée, utiliser `status: archived`.
+Sa fiche et ses photos sont conservées, et la détection des doublons la prend
+toujours en compte. Aucun filtre public ne l'affiche ; elle se retrouve depuis
+les fichiers ou une session Codex. Pour la réactiver, remettre `status: wanted`.
+
+L'ancien booléen `archived` a été remplacé : `false` devient `wanted`, `true`
+devient `purchased`.
 
 ## Thèmes
 

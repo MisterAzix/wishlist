@@ -5,7 +5,7 @@ image: "/images/catan-villes-chevaliers-2025-fr.jpg"
 price: 39.95
 currency: "EUR"
 category: "Loisirs"
-archived: false
+status: wanted
 imageSource: "https://m.media-amazon.com/images/I/81G0dWYn65L._AC_SL1500_.jpg"
 priceCheckedAt: "2026-11-30"
 ---

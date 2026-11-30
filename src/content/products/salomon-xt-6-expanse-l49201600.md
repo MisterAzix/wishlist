@@ -5,7 +5,7 @@ image: "/images/salomon-xt-6-expanse-l49201600.jpg"
 price: 165
 currency: "EUR"
 category: "Vêtements"
-archived: false
+status: wanted
 imageSource: "https://cdn.dam.salomon.com/03438012-6cc2-496d-8cef-b37100e677b6/L49201600/PNG-2000px-max-72dpi.png?auto=avif&bg-color=f5f5f5&canvas=116p%2C144p&fit=cover&format=pjpg&optimize=medium&width=1200"
 priceCheckedAt: "2026-11-23"
 ---
