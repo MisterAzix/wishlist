@@ -5,7 +5,7 @@ image: "/images/flip-7-fr.jpg"
 price: 15
 currency: "EUR"
 category: "Loisirs"
-status: wanted
+status: purchased
 imageSource: "https://m.media-amazon.com/images/I/71TbsZvr7BL._AC_SL1500_.jpg"
 priceCheckedAt: "2026-11-23"
 ---
